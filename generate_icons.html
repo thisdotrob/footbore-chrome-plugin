@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Footbore Icons</title>
+</head>
+<body>
+  <h1>Footbore Icon Generator</h1>
+  <p>Right-click each canvas and save as PNG with the specified filename:</p>
+
+  <div>
+    <h3>icon16.png (16x16)</h3>
+    <canvas id="icon16" width="16" height="16" style="border: 1px solid #ccc; image-rendering: pixelated; width: 64px; height: 64px;"></canvas>
+  </div>
+
+  <div>
+    <h3>icon48.png (48x48)</h3>
+    <canvas id="icon48" width="48" height="48" style="border: 1px solid #ccc; image-rendering: auto;"></canvas>
+  </div>
+
+  <div>
+    <h3>icon128.png (128x128)</h3>
+    <canvas id="icon128" width="128" height="128" style="border: 1px solid #ccc;"></canvas>
+  </div>
+
+  <script>
+    function drawIcon(canvasId, size) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+
+      // Background gradient
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#ff6600');
+      gradient.addColorStop(1, '#ff8833');
+
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Draw football with strike-through
+      ctx.fillStyle = 'white';
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = Math.max(1, size / 16);
+
+      // Draw simplified football shape (oval)
+      ctx.beginPath();
+      ctx.ellipse(size / 2, size / 2, size * 0.35, size * 0.25, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Draw strike-through line
+      ctx.lineWidth = Math.max(2, size / 12);
+      ctx.beginPath();
+      ctx.moveTo(size * 0.15, size * 0.15);
+      ctx.lineTo(size * 0.85, size * 0.85);
+      ctx.stroke();
+
+      // Add HN letters for larger icons
+      if (size >= 48) {
+        ctx.font = `bold ${size * 0.2}px sans-serif`;
+        ctx.fillStyle = 'white';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('HN', size / 2, size * 0.95);
+      }
+    }
+
+    // Generate all icons
+    drawIcon('icon16', 16);
+    drawIcon('icon48', 48);
+    drawIcon('icon128', 128);
+
+    // Auto-download function (optional)
+    function downloadCanvas(canvasId, filename) {
+      const canvas = document.getElementById(canvasId);
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    // Add download buttons
+    document.querySelectorAll('canvas').forEach(canvas => {
+      const button = document.createElement('button');
+      button.textContent = `Download ${canvas.id}.png`;
+      button.style.marginLeft = '10px';
+      button.onclick = () => downloadCanvas(canvas.id, `${canvas.id}.png`);
+      canvas.parentElement.appendChild(button);
+    });
+  </script>
+</body>
+</html>

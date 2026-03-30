@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Footbore Settings</title>
+  <style>
+    body {
+      width: 320px;
+      padding: 0;
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #ff6600 0%, #ff8833 100%);
+      color: white;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .header .tagline {
+      margin-top: 4px;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .container {
+      padding: 16px;
+    }
+
+    .toggle-section {
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toggle-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    /* Toggle switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #ff6600;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(24px);
+    }
+
+    .stats-section {
+      background: white;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .stats-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+      font-size: 13px;
+    }
+
+    .stat-label {
+      color: #666;
+    }
+
+    .stat-value {
+      color: #333;
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #ff6600;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #e55500;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .btn-secondary {
+      background: #e0e0e0;
+      color: #333;
+    }
+
+    .btn-secondary:hover {
+      background: #d0d0d0;
+      transform: translateY(-1px);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .status-active {
+      background: #d4f4dd;
+      color: #2a7f3e;
+    }
+
+    .status-inactive {
+      background: #ffe4e4;
+      color: #d32f2f;
+    }
+
+    .info {
+      margin-top: 12px;
+      padding: 8px;
+      background: #fff3e0;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #1a1a1a;
+      }
+
+      .toggle-section,
+      .stats-section {
+        background: #2a2a2a;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+      }
+
+      .toggle-label,
+      .stat-value {
+        color: #e0e0e0;
+      }
+
+      .stat-label,
+      .stats-title {
+        color: #999;
+      }
+
+      .btn-secondary {
+        background: #3a3a3a;
+        color: #e0e0e0;
+      }
+
+      .btn-secondary:hover {
+        background: #4a4a4a;
+      }
+
+      .info {
+        background: #2a2a2a;
+        color: #aaa;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>⚽ Footbore</h1>
+    <div class="tagline">Replace football with Hacker News</div>
+  </div>
+
+  <div class="container">
+    <div class="toggle-section">
+      <div class="toggle-row">
+        <span class="toggle-label">Extension Status</span>
+        <label class="switch">
+          <input type="checkbox" id="toggleExtension" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="stats-section">
+      <div class="stats-title">Statistics</div>
+      <div class="stat-row">
+        <span class="stat-label">Status:</span>
+        <span class="stat-value">
+          <span id="statusBadge" class="status-badge status-active">Active</span>
+        </span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Content Replaced:</span>
+        <span class="stat-value" id="replacedCount">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">HN Stories Cached:</span>
+        <span class="stat-value" id="storiesCount">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Last Replacement:</span>
+        <span class="stat-value" id="lastReplacement">Never</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="refreshStories" class="btn-primary">Refresh Stories</button>
+      <button id="resetStats" class="btn-secondary">Reset Stats</button>
+    </div>
+
+    <div class="info">
+      Footbore automatically detects and replaces football/soccer content with interesting tech stories from Hacker News. Perfect for those who prefer code over goals!
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
